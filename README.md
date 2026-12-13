@@ -45,14 +45,14 @@ Conflict Intelligence analyses the UCDP Georeferenced Event Dataset one event at
 | Folder | What is in it | Go here if |
 | --- | --- | --- |
 | [`01_Project_Planning`](01_Project_Planning) | Gantt chart, project plan, project proposal | you want to see how the work was scheduled and who owned what |
-| [`02_Project_Documentation`](02_Project_Documentation) | Problem statement, KPIs, risk assessment, database design, data model and DAX | you are reviewing the design decisions |
-| [`03_Data_Documentation`](03_Data_Documentation) | Data dictionary, business glossary, dataset documentation, requirements | you need to know what a field means |
+| [`02_Project_Documentation`](02_Project_Documentation) | Project description, analytical questions, requirements specification, architecture and technology stack | you are reviewing the design decisions |
+| [`03_Data_Documentation`](03_Data_Documentation) | Data dictionary, business glossary, dataset documentation | you need to know what a field means |
 | [`04_Research`](04_Research) | Literature review and gap analysis | you want the academic context |
 | [`05_Python`](05_Python) | Notebook: profiling, cleaning, EDA, model, demo app | you want to see the data preparation |
-| [`06_SQL`](06_SQL) | `01_build_and_load_conflict_database.sql`, `02_analytical_queries_and_performance.sql` | you want the warehouse, the views and the queries |
+| [`06_SQL`](06_SQL) | `Scripts/01_build_and_load_conflict_database.sql`, `Scripts/02_analytical_queries_and_performance.sql` | you want the warehouse, the views and the queries |
 | [`07_PowerBI`](07_PowerBI) | Power BI report | you want the management view |
 | [`08_Tableau`](08_Tableau) | Tableau story, packaged workbook, story screenshots | you want the narrative view |
-| [`09_Report`](09_Report) | Final report and presentation | you are marking this, or presenting it |
+| [`09_Report`](09_Report) | Final presentation and the one-page infographic | you are marking this, or presenting it |
 
 ## <a name="the-problem"></a>❓ The problem
 
@@ -176,18 +176,33 @@ Being clear about the edges is part of the work, so here is what we would say to
 ```
 Conflict-Intelligence/
 ├── 01_Project_Planning/          Gantt chart, project plan, project proposal
-├── 02_Project_Documentation/     Problem statement, KPIs, risk assessment,
-│                                 database design, data model and DAX,
-│                                 advanced DAX and parameters
+├── 02_Project_Documentation/     Project description, analytical questions,
+│                                 requirements specification, architecture
+│                                 and technology stack
 ├── 03_Data_Documentation/        Data dictionary, business glossary,
-│                                 dataset documentation, requirements spec
+│                                 dataset documentation
 ├── 04_Research/                  Literature review and gap analysis
-├── 05_Python/                    Notebook: cleaning, EDA, model, demo
-├── 06_SQL/                       01 build and load, 02 analytical queries
-├── 07_PowerBI/                   Power BI report (.pbix)
-├── 08_Tableau/                   Tableau story, packaged workbook, screenshots
-├── 09_Report/                    Final report and presentation
-├── assets/                       Screenshots used in this README
+├── 05_Python/
+│   ├── notebooks/                the notebook, plus a Colab link
+│   ├── data/                     where the raw CSV goes, not committed
+│   ├── outputs/                  screenshots and the visual report
+│   ├── Documentation/            Python technical documentation
+│   └── requirements.txt
+├── 06_SQL/
+│   ├── Scripts/                  01 build and load, 02 analytical queries
+│   ├── Database_Design/          ERD and schema notes
+│   ├── Documentation/            SQL documentation
+│   └── Screenshots/              query and view exhibits
+├── 07_PowerBI/
+│   ├── Dashboard/                the .pbix report
+│   ├── Data_Model/               data model and DAX documentation
+│   ├── Reports/                  dashboard insights
+│   └── charts/Screenshots/       the six report pages
+├── 08_Tableau/
+│   ├── Dashboard/                the packaged workbook (.twbx)
+│   ├── Calculations/             calculated fields documentation
+│   └── Screenshots/              the five story points
+├── 09_Report/                    Final presentation and infographic
 ├── LICENSE
 └── README.md
 ```
@@ -201,20 +216,20 @@ Conflict-Intelligence/
 
 1. Create the database: `CREATE DATABASE Conflict_Analysis;`
 2. Load the raw UCDP extract into a staging table. The expected staging table and column names are listed in PART 0 of the first script.
-3. Run `06_SQL/01_build_and_load_conflict_database.sql` top to bottom. It cleans and retypes the staging data, builds the five tables, loads them, adds the indexes and runs the integrity checks.
-4. Run `06_SQL/02_analytical_queries_and_performance.sql` for the views, procedures and analytical queries.
+3. Run `06_SQL/Scripts/01_build_and_load_conflict_database.sql` top to bottom. It cleans and retypes the staging data, builds the five tables, loads them, adds the indexes and runs the integrity checks.
+4. Run `06_SQL/Scripts/02_analytical_queries_and_performance.sql` for the views, procedures and analytical queries.
 
 **Python**
 
-Open `05_Python/01_Conflict_Intelligence.ipynb` in Jupyter with an environment that has the analysis stack the notebook imports (pandas, numpy, matplotlib, scikit-learn) plus Gradio for the demo. Set the path to the raw CSV at the top of the notebook and run all cells.
+Install the environment from `05_Python/requirements.txt`, then open `05_Python/notebooks/01_Conflict_Intelligence.ipynb.ipynb` in Jupyter. Set the path to the raw CSV at the top of the notebook and run all cells.
 
 **Power BI**
 
-Open `07_PowerBI/` in Power BI Desktop, point the SQL Server connection at your own `Conflict_Analysis` database, and refresh.
+Open `07_PowerBI/Dashboard/Conflix_Dashboard.pbix` in Power BI Desktop, point the SQL Server connection at your own `Conflict_Analysis` database, and refresh.
 
 **Tableau**
 
-No install needed: the story is published on Tableau Public at the link at the top of this page. The packaged workbook in `08_Tableau/` is there if you want to open it locally.
+No install needed: the story is published on Tableau Public at the link at the top of this page. The packaged workbook in `08_Tableau/Dashboard/` is there if you want to open it locally.
 
 </details>
 
