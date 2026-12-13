@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Raw data (keep it out of the repo)
+data/raw/
+*.csv
+*.xlsx
+*.bak
+*.mdf
+*.ldf
+
+# Power BI temp
+*.pbix~
+**/publish_settings/
+
+# Office temp
+~$*
+*.tmp
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
