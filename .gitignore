@@ -8,7 +8,6 @@ venv/
 # Raw data (keep it out of the repo)
 data/raw/
 *.csv
-*.xlsx
 *.bak
 *.mdf
 *.ldf
